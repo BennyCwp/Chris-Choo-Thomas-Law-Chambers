@@ -1,0 +1,180 @@
+body {
+    background-color: black !important;
+    /* background: linear-gradient(180deg, rgb(190, 161, 81) 0%, rgb(248, 201, 97) 25%, rgb(166, 131, 65) 50%, rgba(248, 201, 97, 1) 75%, rgb(248, 201, 97) 100%); */
+    /* -webkit-background-clip: text; */
+    /* -webkit-text-fill-color: transparent; */
+    width: 100vw;
+  }
+  
+  ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    /* margin-left: 2rem; */
+    font-size: 1.2rem;
+}
+
+li {
+    display: inline-block;
+    margin-right: 1rem;
+    text-align: center;
+}
+
+a {
+    /* color: gold !important; */
+    text-decoration: none !important;
+}
+
+a:hover {
+    color: black;
+}
+
+#logo {
+    font-size: 2rem;
+    font-weight: 600;
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 2rem;
+    text-align: center;
+}
+
+.logoGradient {
+    /* background: linear-gradient(180deg, rgba(76, 66, 38, 1) 0%, rgba(99, 73, 42, 1) 25%, rgba(182, 147, 81, 1) 50%, rgba(208, 172, 105, 1) 75%, rgba(64, 33, 20, 1) 100%); */
+    background: linear-gradient(180deg, rgb(190, 161, 81) 0%, rgb(248, 201, 97) 25%, rgb(166, 131, 65) 50%, rgba(248, 201, 97, 1) 75%, rgb(248, 201, 97) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-family: Book Antiqua;
+}
+
+#navContainer {
+    /* display: flex; 
+    justify-content: space-between; */
+    padding: 1rem 1rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    background-color: black;
+    z-index: 100;
+}
+
+#navBar {
+    padding: 0.5rem 0;
+    display: flex;
+    justify-content: space-evenly;
+    background: linear-gradient(
+        90deg,
+        rgb(231, 200, 133) 0%, 
+        rgb(238, 195, 107) 25%, 
+        rgb(186, 137, 60) 50%, 
+        rgb(238, 195, 107) 75%,
+        rgb(248, 201, 97) 100%);
+}
+
+#navBar a{
+    color: black !important;
+    font-family: Book Antiqua;
+    font-weight: bold;
+    text-align: center;
+}
+
+
+.menu-toggle {
+  display: none;
+}
+
+
+.goldFont {
+    background: linear-gradient(180deg, rgb(190, 161, 81) 0%, rgb(248, 201, 97) 25%, rgb(166, 131, 65) 50%, rgba(248, 201, 97, 1) 75%, rgb(248, 201, 97) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+@font-face {
+    font-family: Kaiti;
+    src: url(/font/simkai.ttf);
+}
+
+.chineseName {
+    font-family: Kaiti;
+}
+
+#imgContainer {
+    margin-top: 270px;
+    width: 100vw;
+}
+
+@media only screen and (max-width: 440px) {
+    #imgContainer {
+      margin-top: 335px;
+    }
+
+    #AboutUsContainer {
+        width: 100%;
+    }
+
+    ul{
+        font-size: 1rem;
+    }
+
+    li{
+        margin-right: 0.4rem;
+    }
+
+    #navBar {
+        display: none;
+        flex-direction: column;
+    }
+    .menu-toggle {
+        display: block;
+        background: linear-gradient(180deg, rgb(190, 161, 81) 0%, rgb(166, 131, 65) 75%, rgb(190 168 119) 100%);
+        border: none;
+        font-size: 6vw;
+        padding: 10px 20px;
+        color: black;
+    }
+    .menu-toggle.active + #navBar {
+        display: flex;
+    }
+}
+
+@media only screen and (max-width: 420px) {
+    #imgContainer {
+      margin-top: 335px;
+    }
+
+    #AboutUsContainer {
+        width: 100%;
+    }
+
+    ul{
+        font-size: 1rem;
+    }
+
+    li{
+        margin-right: 0.4rem;
+    }
+}
+
+@media only screen and (max-width: 400px) {
+    #imgContainer {
+      margin-top: 335px;
+    }
+
+    #AboutUsContainer {
+        width: 100%;
+    }
+
+    ul{
+        font-size: 1rem;
+    }
+
+    li{
+        margin-right: 0.4rem;
+    }
+
+}

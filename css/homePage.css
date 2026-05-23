@@ -1,0 +1,50 @@
+#footer {
+    margin-top: 2rem;
+    background: linear-gradient(
+        90deg,
+        rgb(231, 200, 133) 0%, 
+        rgb(238, 195, 107) 25%, 
+        rgb(186, 137, 60) 50%, 
+        rgb(238, 195, 107) 75%,
+        rgb(248, 201, 97) 100%);
+    /* position: absolute; */
+    /* bottom: 0; */
+    /* width: 100%;  */
+}
+
+#customerContainer {
+    width: 100%;
+    background-color: white;
+    padding: 1rem;
+}
+
+.customer {
+    display: flex;
+    justify-content: center;
+    height: 50px;
+    margin: 3rem 0;
+}
+
+.customer img {
+    margin: 0 3rem;
+}
+
+
+.copyright {
+    padding-left: 1.5rem;
+}
+
+#footer ul {
+    padding: 0;
+}
+
+#footer a {
+    color: black;
+}
+
+@media only screen and (max-width: 440px) {
+    .customer img {
+        width: 6vw;
+        margin: 0 7vw;
+    }
+}

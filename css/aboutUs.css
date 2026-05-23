@@ -1,0 +1,34 @@
+#AboutUsContainer {
+    /* margin-top: 270px; */
+    width: 70%;
+    padding: 0 1.5rem;
+}
+
+#AboutUsTitle {
+    font-weight: bold;
+    font-size: 1.8rem;
+    padding: 1rem 0;
+}
+
+#AboutUsContent {
+    font-size: 1.2rem;
+}
+
+@media only screen and (max-width: 441px) {
+    #AboutUsContainer {
+        width: 100%;
+    }
+}
+
+@media only screen and (max-width: 420px) {
+    #AboutUsContainer {
+        width: 100%;
+    }
+}
+
+
+@media only screen and (max-width: 400px) {
+    #AboutUsContainer {
+        width: 100%;
+    }
+}

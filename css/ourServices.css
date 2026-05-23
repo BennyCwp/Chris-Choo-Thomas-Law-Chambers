@@ -1,0 +1,202 @@
+#OurServicesContainer {
+    margin-top: 270px;
+}
+
+.servicesHeader {
+    font-size: 1.3rem;
+    font-weight: 600;
+    text-decoration: underline;
+    margin-bottom: 0.8rem;
+}
+
+#pageTitle {
+    font-size: 1.8rem;
+}
+
+.servicesContainer {
+    position: relative;
+    margin-bottom: 2rem;
+    /* border-right: 2px solid black;
+    border-bottom: 2px solid rgb(220, 186, 36); */
+    border-width: 3px;
+    border-style: solid;
+    border-image: 
+    linear-gradient(
+        to top, 
+        rgba(182, 157, 81, 1), 
+        /* rgba(208, 172, 105, 1) */
+        gold
+        ) 1;
+    border-top: none;
+    border-right: none;
+    width: 42vw;
+    height: 20vh;
+    /* width: 40%;
+    height: 250px; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-right: 2rem;
+    
+}
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    left: 100%;
+    right: 0;
+    background-color: #1b1b14;
+    overflow: hidden;
+    width: 0%;
+    height: 100%;
+    transition: 1s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .servicesContent {
+    color: #fed915;
+    font-size: 20px;
+    position: absolute;
+    overflow: hidden;
+    /* top: 50%;
+    left: 50%; */
+    /* transform: translate(-50%, -50%); */
+    opacity: 0;
+    padding: 0 1.7rem;
+
+}
+
+a{
+  color: black !important;
+  font-family: Book Antiqua;
+  font-weight: bold;
+}
+
+.fontLarge {
+  font-size: 1.8vw;
+}
+
+.servicesContainer img {
+  width: 15vw;
+  height: 15vh;
+  min-width: 200px;
+  max-width: 250px;
+}
+
+#service {
+  display: flex;
+}
+
+#CorporateContent {
+  font-size: 17px;
+}
+
+@media only screen and (min-width: 1700px) {
+  .servicesContainer img {
+    height: 14vh;
+  }
+
+}
+
+@media only screen and (max-width: 1639px ) and (min-width: 1200px) and (min-height: 920px) {
+  .servicesContainer img {
+    height: 13.5vh;
+  }
+
+}
+
+@media only screen and (min-width: 1640px ) and (min-height: 920px) {
+  .servicesContainer img {
+    height: 13vh;
+  }
+
+}
+
+@media only screen and (min-width: 1700px ) and (min-height: 920px) {
+  .servicesContainer img {
+    height: 12.5vh;
+  }
+
+}
+
+@media only screen and (min-width: 2150px) {
+  .servicesContainer img {
+    height: 13.5vh;
+  }
+
+}
+
+@media only screen and (max-width: 440px) {
+  #OurServicesContainer {
+    margin-top: 80vw;
+  }
+
+  #service {
+    display: inline-block;
+  }
+
+  .servicesContainer {
+    width: 85vw;
+    height: 25vh;
+  }
+
+  .servicesContainer img {
+    width: 45vw;
+    height: 19vh;
+    min-width: 0;
+  }
+
+  .fontLarge {
+    font-size: 5.5vw;
+  }
+
+  #CorporateCommercialFont {
+    font-size: 3.9vw;
+  }
+
+  #smallerFont {
+    font-size: 4.8vw;
+  }
+
+  .servicesContent {
+    font-size: 3.8vw;
+  }
+
+  #CorporateCommercialContent {
+    font-size: 3.1vw;
+  }
+
+  #CorporateContent, #FranchisingContent {
+    font-size: 3.8vw;
+  }
+}
+
+
+@media only screen and (max-width: 385px) {
+  #CorporateContent {
+    font-size: 3.4vw;
+  }
+
+  #CorporateCommercialContent {
+    font-size: 3vw;
+    padding: 0 1rem;
+  }
+
+  #FamilyLawContent {
+    font-size: 3.3vw;
+  }
+
+  #FranchisingContent {
+    font-size: 3.5vw;
+  }
+
+  #WillsProbateContent {
+    font-size: 3.6vw;
+  }
+
+  .servicesContainer img {
+    height: 18.5vh;
+  }
+}

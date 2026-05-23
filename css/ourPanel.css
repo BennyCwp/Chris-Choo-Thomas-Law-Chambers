@@ -1,0 +1,115 @@
+#panelContainer {
+    margin-top: 15rem;
+    /* margin-bottom: 2rem; */
+}
+
+#panelHeader {
+    font-weight: bold;
+    font-size: 2rem;
+    /* text-decoration: underline; */
+}
+
+#panelInfoContainer, #findUsContainer {
+    width: 50%;
+}
+
+#connectWithUsContainer {
+    margin: 2rem 0;
+    width: 50%;
+}
+
+#panelInfoHeader, #connectHeader, #findUsHeader {
+    font-weight: bold;
+    font-size: 1.4rem;
+    padding-bottom: 0.8rem;
+}
+
+/* #connectHeader {
+    font-weight: bold;
+    font-size: 1.3rem;
+} */
+
+#panelInfo {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+#panelContainer, #panelInfoContainer, #connectWithUsContainer, #findUsContainer, #moreInfoContainer {
+    padding: 1rem 1.5rem;
+}
+
+
+#connectType, #findUsType {
+    display: flex;
+    /* justify-content: space-between; */
+}
+
+
+#connectType a, #findUsType a {
+    margin-right: 1.2rem;
+    font-size: 1.5rem;
+    color: black !important;
+}
+
+#address {
+    background: linear-gradient(180deg, rgb(129 100 20) 0%, rgb(156 111 11) 25%, rgb(166, 131, 65) 50%, rgb(103 72 2) 75%, rgb(200 148 34) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#address:hover{
+    background: linear-gradient(180deg, rgb(190, 161, 81) 0%, rgb(248, 201, 97) 25%, rgb(166, 131, 65) 50%, rgba(248, 201, 97, 1) 75%, rgb(248, 201, 97) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#hiringLink {
+    background: #ffed00;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#moreInfoContainer {
+    font-size: 1.2rem;
+}
+
+@media only screen and (max-width: 440px) {
+    #panelContainer {
+        margin-top: 68vw;
+    }
+
+    #panelInfoContainer, #findUsContainer, #connectWithUsContainer {
+        width: 100%;
+    }
+
+
+}
+
+@media only screen and (max-width: 420px) {
+    #panelContainer {
+        margin-top: 72vw;
+    }
+
+    #panelInfoContainer, #findUsContainer, #connectWithUsContainer {
+        width: 100%;
+    }
+
+
+}
+
+@media only screen and (max-width: 400px) {
+    #panelContainer {
+        margin-top: 80vw;
+    }
+
+    #panelInfoContainer, #findUsContainer, #connectWithUsContainer {
+        width: 100%;
+    }
+
+
+}
