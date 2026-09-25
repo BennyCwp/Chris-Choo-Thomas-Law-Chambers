@@ -477,6 +477,30 @@
   }
 }
 
+/* ============ Footer (Task 3) ============ */
+@layer components {
+  .footer-heading {
+    margin-bottom: 12px;
+    color: var(--gold);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+
+  .footer-link {
+    display: block;
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.9;
+    transition: color 0.2s;
+  }
+
+  a.footer-link:hover {
+    color: var(--gold-hi);
+  }
+}
+
 /* ============ LEGACY: used by components not yet restyled. Removed in Task 11. ============ */
 .inline-anchor-link {
   color: #fff4d6;
