@@ -1,0 +1,45 @@
+export const NAV_LINKS = [
+  { href: "/our-services", label: "Our Services" },
+  { href: "/our-team", label: "Our Team" },
+  { href: "/our-panelship", label: "Our Panelship" },
+  { href: "/news-events", label: "News & Events" },
+] as const;
+
+export const CONTACT = {
+  phoneDisplay: "+6 03-9540 3636",
+  phoneHref: "tel:+60395403636",
+  email: "cctlclaw@gmail.com",
+  addressShort:
+    "No. 41, Ground Floor & No. 35-1, First Floor, Jalan Manis 4, Taman Segar, 56100 Kuala Lumpur",
+  addressFull:
+    "No. 41, Ground Floor & No. 35-1, First Floor, Jalan Manis 4, Taman Segar, 56100, Wilayah Persekutuan Kuala Lumpur",
+  mapsUrl:
+    "https://www.google.com/maps/place/Chris+Choo+%26+Thomas+Law+Chambers+%E6%9C%B1%E4%B8%8E%E6%9E%97%E5%BE%8B%E5%B8%88%E4%BA%8B%E5%8A%A1%E6%89%80/@3.0894905,101.7401915,17z/data=!3m1!4b1!4m6!3m5!1s0x31cc35a59266f119:0x31f6a09b1acad99a!8m2!3d3.0894851!4d101.7427718!16s%2Fg%2F11gm8tc8dv?entry=ttu",
+} as const;
+
+export type SocialName = "Facebook" | "LinkedIn" | "Instagram";
+
+export const SOCIAL_LINKS: { label: SocialName; href: string }[] = [
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/people/Chris-Choo-Thomas-Law-Chambers/61557807699134/",
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/chris-choo-and-thomas-law-chambers-2383a4302/?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app",
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/chrischoothomaslawchambers/",
+  },
+];
+
+export const TRUSTED_MALAYSIA_URL =
+  "https://www.trustedmalaysia.com/top-litigation-law-firms-malaysia/#chris-choo-amp-thomas-law-chambers";
+
+/** True when `pathname` is the page for `href`, ignoring any trailing slash. */
+export function isActivePath(pathname: string | null, href: string) {
+  if (!pathname) return false;
+  const clean = pathname.replace(/\/+$/, "") || "/";
+  return clean === href;
+}

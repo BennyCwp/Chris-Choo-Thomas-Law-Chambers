@@ -1,42 +1,367 @@
 @import "tailwindcss";
 
+/* ============ Design tokens (spec §3) ============ */
 :root {
+  --ink: #0a0a0a;
+  --charcoal: #121212;
+  --charcoal-2: #181818;
+  --footer: #070707;
+  --line: rgba(212, 175, 95, 0.22);
+  --gold: #d4af5f;
+  --gold-hi: #e9cf8f;
+  --heading: #f6f0e4;
+  --ivory: #efe8da;
+  --body: #d9d2c3;
+  --muted: #b9b1a2;
+  --faint: #7d766a;
+  --serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* LEGACY: used by components not yet restyled. Removed in Task 11. */
   --background: #000000;
   --foreground: #f5e3b2;
   --surface: #111111;
   --gold-light: #f8c961;
-  --gold: #e8bf5a;
   --gold-dark: #a67f3d;
 }
 
 @theme inline {
+  --color-ink: var(--ink);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-2: var(--charcoal-2);
+  --color-footer: var(--footer);
+  --color-line: var(--line);
+  --color-gold: var(--gold);
+  --color-gold-hi: var(--gold-hi);
+  --color-heading: var(--heading);
+  --color-ivory: var(--ivory);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-cormorant);
+  --font-zh: var(--font-noto-serif-sc);
+
+  /* LEGACY: removed in Task 11 */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-gold-light: var(--gold-light);
-  --color-gold: var(--gold);
   --color-gold-dark: var(--gold-dark);
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-playfair);
   --font-brand: "Book Antiqua", "Palatino Linotype", "Palatino", Georgia, serif;
   --font-brand-zh: "Kaiti", "STKaiti", "KaiTi", serif;
 }
 
-* {
-  box-sizing: border-box;
+/* ============ Base ============ */
+@layer base {
+  html {
+    background: var(--ink);
+  }
+
+  body {
+    background: var(--ink);
+    color: var(--ivory);
+    font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    font-variant-numeric: lining-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold-hi);
+    outline-offset: 3px;
+  }
 }
 
-body {
-  color: var(--foreground);
-  background: radial-gradient(circle at top, #1a1a1a 0%, #000000 40%);
-  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+/* ============ Shared primitives ============ */
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .rule {
+    width: 44px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.12;
+    color: var(--heading);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 26px;
+    border: 1px solid var(--gold);
+    color: var(--gold-hi);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s;
+  }
+
+  .btn:hover {
+    background-color: rgba(212, 175, 95, 0.1);
+  }
+
+  .btn-primary {
+    border-color: transparent;
+    background: linear-gradient(180deg, #e2c47c, #c49a48);
+    color: #17110a;
+    font-weight: 600;
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(180deg, #ead08e, #cfa653);
+  }
+
+  .line-icon {
+    flex: none;
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 1.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .gold-frame {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .gold-frame::before {
+    content: "";
+    position: absolute;
+    inset: 12px -12px -12px 12px;
+    z-index: -1;
+    border: 1px solid var(--gold);
+  }
+
+  .inline-link {
+    color: #f3ecdf;
+    text-decoration: underline;
+    text-decoration-color: rgba(212, 175, 95, 0.55);
+    text-underline-offset: 4px;
+    transition:
+      color 0.15s,
+      text-decoration-color 0.15s;
+  }
+
+  .inline-link:hover {
+    color: #ffffff;
+    text-decoration-color: var(--gold-hi);
+  }
+
+  .logo-tile {
+    padding: 6px;
+    border: 1px solid rgba(212, 175, 95, 0.35);
+    border-radius: 3px;
+    background: #ffffff;
+  }
+
+  .pull-quote {
+    margin-top: 22px;
+    padding-left: 18px;
+    border-left: 1px solid var(--gold);
+    color: var(--gold-hi);
+    font-family: var(--serif);
+    font-size: 21px;
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 40px;
+    }
+
+    .section-title {
+      font-size: 42px;
+      line-height: 1.1;
+    }
+
+    .logo-tile {
+      padding: 10px;
+    }
+
+    .pull-quote {
+      margin-top: 28px;
+      padding-left: 22px;
+      font-size: 24px;
+    }
+  }
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+/* ============ Motion (spec §7). Neutralised by the reduced-motion block at the end. ============ */
+@layer components {
+  /* Block fades up once when it scrolls into view (RevealSection variant="fade"). */
+  .reveal-fade {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s var(--ease-out);
+  }
+
+  .reveal-fade.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* "Drawn in gold" (RevealSection variant="draw"): icons draw, .draw-text fades up, .draw-rule extends.
+     --i on a .draw-item staggers it; --t on a .draw-text staggers within the item. */
+  .reveal-draw .draw-item {
+    --d: calc(var(--i, 0) * 150ms);
+  }
+
+  .reveal-draw .line-icon * {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.2s cubic-bezier(0.4, 0, 0.2, 1) var(--d, 0ms);
+  }
+
+  .reveal-draw.is-in .line-icon * {
+    stroke-dashoffset: 0;
+  }
+
+  .reveal-draw .draw-text {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 0.7s ease calc(var(--d, 0ms) + var(--t, 0ms)),
+      transform 0.7s var(--ease-out) calc(var(--d, 0ms) + var(--t, 0ms));
+  }
+
+  .reveal-draw.is-in .draw-text {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal-draw.draw-rule,
+  .reveal-draw .draw-rule {
+    position: relative;
+  }
+
+  .reveal-draw.draw-rule::after,
+  .reveal-draw .draw-rule::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold), rgba(212, 175, 95, 0.12));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1.1s var(--ease-out) calc(var(--d, 0ms) + 350ms);
+  }
+
+  .reveal-draw.is-in.draw-rule::after,
+  .reveal-draw.is-in .draw-rule::after {
+    transform: scaleX(1);
+  }
+
+  /* Gold rule under inner-page titles extends once on load. */
+  .rule-draw {
+    transform-origin: left;
+    animation: rule-grow 0.9s var(--ease-out) 0.15s both;
+  }
+
+  /* "Candlelight" hover (Spotlight component). Desktop pointers only. */
+  .spotlight {
+    position: relative;
+  }
+
+  .spotlight > :not(.spotlight-glow) {
+    position: relative;
+  }
+
+  .spotlight-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(380px circle at var(--x, 50%) var(--y, 50%), rgba(233, 207, 143, 0.11), transparent 65%);
+    transition: opacity 0.35s;
+  }
+
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    z-index: 2;
+    height: 1px;
+    pointer-events: none;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.7s var(--ease-out);
+  }
+
+  .spotlight .line-icon {
+    transition: transform 0.4s var(--ease-out);
+  }
+
+  .spot-title,
+  .spot-num {
+    transition: color 0.35s;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .spotlight:hover .spotlight-glow {
+      opacity: 1;
+    }
+
+    .spotlight:hover::before {
+      transform: scaleX(1);
+    }
+
+    .spotlight:hover .spot-title,
+    .spotlight:hover .spot-num {
+      color: var(--gold-hi);
+    }
+
+    .spotlight:hover .line-icon {
+      transform: translateX(4px);
+    }
+  }
 }
 
+@keyframes rule-grow {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ============ LEGACY: used by components not yet restyled. Removed in Task 11. ============ */
 .inline-anchor-link {
   color: #fff4d6;
   font-weight: 600;
@@ -44,38 +369,14 @@ a {
   text-decoration-color: var(--gold-light);
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
-  transition: color 150ms ease, text-decoration-color 150ms ease;
-}
-
-.inline-anchor-link:hover {
-  color: #ffffff;
-  text-decoration-color: #ffffff;
 }
 
 .gold-gradient {
-  background: linear-gradient(
-    180deg,
-    rgb(190, 161, 81) 0%,
-    rgb(248, 201, 97) 25%,
-    rgb(166, 131, 65) 50%,
-    rgb(248, 201, 97) 75%,
-    rgb(248, 201, 97) 100%
-  );
+  background: linear-gradient(180deg, rgb(190, 161, 81) 0%, rgb(248, 201, 97) 25%, rgb(166, 131, 65) 50%, rgb(248, 201, 97) 75%, rgb(248, 201, 97) 100%);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-}
-
-.nav-bar-gradient {
-  background: linear-gradient(
-    90deg,
-    rgb(231, 200, 133) 0%,
-    rgb(238, 195, 107) 25%,
-    rgb(186, 137, 60) 50%,
-    rgb(238, 195, 107) 75%,
-    rgb(248, 201, 97) 100%
-  );
 }
 
 .reveal-base {
@@ -91,13 +392,11 @@ a {
 
 .header-wording-strong {
   font-weight: 900 !important;
-  text-shadow: 0 0 0.35px currentColor;
 }
 
 .nav-link-strong {
   font-weight: 900 !important;
   letter-spacing: 0.02em !important;
-  text-shadow: 0 0 0.35px currentColor;
 }
 
 .formal-heading {
@@ -111,27 +410,38 @@ a {
   background: transparent;
 }
 
-/* border-image + border-top/right:none hides all sides in modern browsers */
-.service-card-frame::before,
-.service-card-frame::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  z-index: 1;
-}
+/* ============ Reduced motion: show everything immediately, no transitions. ============ */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-fade,
+  .reveal-draw .draw-text,
+  .reveal-base {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 
-.service-card-frame::before {
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background: linear-gradient(to bottom, var(--gold), rgba(182, 157, 81, 1));
-}
+  .reveal-draw .line-icon * {
+    stroke-dashoffset: 0 !important;
+  }
 
-.service-card-frame::after {
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 3px;
-  background: linear-gradient(to right, rgba(182, 157, 81, 1), var(--gold));
+  .reveal-draw.draw-rule::after,
+  .reveal-draw .draw-rule::after {
+    transform: none !important;
+  }
+
+  .rule-draw {
+    animation: none !important;
+  }
+
+  .spotlight-glow {
+    display: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
 }
