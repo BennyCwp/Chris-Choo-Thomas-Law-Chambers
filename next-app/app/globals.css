@@ -501,6 +501,14 @@
   }
 }
 
+/* ============ Inner page header (Task 4) ============ */
+@layer components {
+  .page-header {
+    border-bottom: 1px solid var(--line);
+    background: radial-gradient(ellipse at 85% 0, rgba(212, 175, 95, 0.09), transparent 55%), var(--charcoal);
+  }
+}
+
 /* ============ LEGACY: used by components not yet restyled. Removed in Task 11. ============ */
 .inline-anchor-link {
   color: #fff4d6;
