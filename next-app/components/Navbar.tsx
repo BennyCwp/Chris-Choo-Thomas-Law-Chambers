@@ -1,78 +1,117 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import GoldText from "./GoldText";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import Brand from "./Brand";
+import { CONTACT, NAV_LINKS, isActivePath } from "@/lib/site";
 
-const navLinks = [
-  { href: "/our-services", label: "Our Services" },
-  { href: "/our-team", label: "Our Team" },
-  { href: "/our-panelship", label: "Our Panelship" },
-  { href: "/news-events", label: "News & Event" },
-  { href: "/contact", label: "Contact Us" },
-];
+const MENU_LINKS = [{ href: "/", label: "Home" }, ...NAV_LINKS];
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+
+  // While the mobile menu is open: lock page scroll, close on Escape or when resized to desktop.
+  useEffect(() => {
+    if (!open) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onDesktop = () => {
+      if (desktop.matches) setOpen(false);
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    desktop.addEventListener("change", onDesktop);
+
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+      desktop.removeEventListener("change", onDesktop);
+    };
+  }, [open]);
+
+  const contactActive = isActivePath(pathname, "/contact");
 
   return (
-    <header className="sticky top-0 z-40 bg-black">
-      <div className="px-4 py-6 text-center md:py-8">
-        <Link href="/" className="inline-block leading-tight" onClick={() => setOpen(false)}>
-          <GoldText as="div" className="font-brand text-2xl font-bold md:text-4xl">
-            Chris Choo & Thomas Law Chambers
-          </GoldText>
-          <GoldText as="div" className="font-brand-zh mt-1 text-lg font-bold md:text-2xl">
-            朱与林律师事务所
-          </GoldText>
-          <GoldText
-            as="div"
-            className="header-wording-strong font-brand mt-1 text-sm uppercase tracking-[0.16em] md:text-base"
-          >
-            Advocates & Solicitors
-          </GoldText>
+    <header className="sticky top-0 z-50 border-b border-line bg-ink">
+      <div className="wrap flex h-16 items-center justify-between gap-6 lg:h-[74px]">
+        <Link href="/" className="shrink-0" onClick={close}>
+          <Brand variant="header" />
         </Link>
-      </div>
 
-      <div className="bg-[#e8bf5a] shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]">
-        <div className="mx-auto flex max-w-6xl items-center justify-center px-4 py-2.5 md:py-3">
-          <button
-            type="button"
-            className="font-brand text-sm font-black uppercase tracking-wide !text-[#22160a] md:hidden"
-            onClick={() => setOpen((value) => !value)}
-            aria-expanded={open}
-            aria-label="Toggle menu"
-          >
-            Menu
-          </button>
-
-          <nav className="hidden w-full justify-evenly md:flex">
-            {navLinks.map((link) => (
+        <nav aria-label="Main" className="hidden items-center gap-4 lg:flex xl:gap-[26px]">
+          {NAV_LINKS.map((link) => {
+            const active = isActivePath(pathname, link.href);
+            return (
               <Link
                 key={link.href}
                 href={link.href}
-                className="nav-link-strong font-brand text-base uppercase !text-[#22160a] transition hover:opacity-75 md:text-lg"
+                aria-current={active ? "page" : undefined}
+                className={`nav-link${active ? " is-active" : ""}`}
               >
                 {link.label}
               </Link>
-            ))}
-          </nav>
-        </div>
+            );
+          })}
+          <Link
+            href="/contact"
+            aria-current={contactActive ? "page" : undefined}
+            className={`btn px-4 py-2.5 xl:px-[18px]${contactActive ? " btn-primary" : ""}`}
+          >
+            Contact Us
+          </Link>
+        </nav>
+
+        <button
+          type="button"
+          className="menu-toggle lg:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen((value) => !value)}
+        >
+          <span className="menu-toggle-bar" />
+          <span className="menu-toggle-bar" />
+          <span className="menu-toggle-bar" />
+        </button>
       </div>
 
       {open && (
-        <nav className="border-t border-black/15 bg-[#e8bf5a] md:hidden">
-          <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-2">
-            {navLinks.map((link) => (
+        <nav
+          id="mobile-menu"
+          aria-label="Mobile"
+          className="fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col overflow-y-auto bg-ink px-[22px] pt-2.5 pb-8 lg:hidden"
+        >
+          {MENU_LINKS.map((link) => {
+            const active = isActivePath(pathname, link.href);
+            return (
               <Link
                 key={link.href}
                 href={link.href}
-                className="nav-link-strong font-brand px-2 py-2.5 text-center text-base uppercase !text-[#22160a] hover:opacity-75"
-                onClick={() => setOpen(false)}
+                onClick={close}
+                aria-current={active ? "page" : undefined}
+                className={`mobile-link${active ? " is-active" : ""}`}
               >
                 {link.label}
+                <span aria-hidden="true">→</span>
               </Link>
-            ))}
+            );
+          })}
+          <Link href="/contact" onClick={close} className="btn btn-primary mt-7 w-full">
+            Contact Us
+          </Link>
+          <div className="mt-auto pt-10 text-[13px] leading-[1.9] text-muted">
+            <p className="eyebrow mb-1.5">Visit</p>
+            <p>{CONTACT.addressShort}</p>
+            <a href={CONTACT.phoneHref} className="hover:text-gold-hi">
+              {CONTACT.phoneDisplay}
+            </a>
           </div>
         </nav>
       )}

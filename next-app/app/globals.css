@@ -361,6 +361,122 @@
   }
 }
 
+/* ============ Header (Task 2) ============ */
+@layer components {
+  .brand-sub {
+    font-size: 8px;
+    letter-spacing: 0.2em;
+  }
+
+  .brand-zh {
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+  }
+
+  .nav-link {
+    padding-bottom: 3px;
+    color: var(--ivory);
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0.85;
+    box-shadow: inset 0 -1px 0 transparent;
+    transition:
+      color 0.2s,
+      opacity 0.2s,
+      box-shadow 0.2s;
+  }
+
+  .nav-link:hover {
+    color: var(--gold-hi);
+    opacity: 1;
+  }
+
+  .nav-link.is-active {
+    color: var(--gold-hi);
+    opacity: 1;
+    box-shadow: inset 0 -1px 0 var(--gold);
+  }
+
+  .menu-toggle {
+    display: flex;
+    width: 42px;
+    height: 42px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid var(--line);
+  }
+
+  .menu-toggle-bar {
+    display: block;
+    width: 18px;
+    height: 1.5px;
+    background: var(--gold-hi);
+    transition:
+      transform 0.25s,
+      opacity 0.2s;
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-toggle-bar:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-toggle-bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-toggle-bar:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+  }
+
+  .mobile-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--heading);
+    font-family: var(--serif);
+    font-size: 29px;
+    line-height: 1.2;
+  }
+
+  .mobile-link span {
+    color: var(--gold);
+    font-family: var(--font-inter), sans-serif;
+    font-size: 14px;
+  }
+
+  .mobile-link.is-active {
+    color: var(--gold-hi);
+  }
+
+  @media (min-width: 1024px) {
+    .brand-sub {
+      font-size: 8.5px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .brand-sub {
+      font-size: 9.5px;
+      letter-spacing: 0.26em;
+    }
+
+    .brand-zh {
+      font-size: 10.5px;
+    }
+
+    .nav-link {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+    }
+  }
+}
+
 /* ============ LEGACY: used by components not yet restyled. Removed in Task 11. ============ */
 .inline-anchor-link {
   color: #fff4d6;
