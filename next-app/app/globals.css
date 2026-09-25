@@ -779,6 +779,130 @@
   }
 }
 
+/* ============ Home (Task 10) ============ */
+@layer components {
+  .hero {
+    position: relative;
+    display: flex;
+    min-height: 560px;
+    align-items: flex-end;
+    overflow: hidden;
+    padding-bottom: 44px;
+  }
+
+  .hero-media {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 330px;
+  }
+
+  .hero-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10, 10, 10, 0.35) 0%, rgba(10, 10, 10, 0.7) 45%, rgba(10, 10, 10, 0.97) 78%);
+  }
+
+  .hero-title {
+    margin: 14px 0 16px;
+    color: var(--heading);
+    font-family: var(--serif);
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 1.05;
+  }
+
+  .hero-title em {
+    color: var(--gold-hi);
+  }
+
+  .cred {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 0;
+  }
+
+  .cred + .cred {
+    border-top: 1px solid var(--line);
+  }
+
+  .cred-text {
+    color: var(--ivory);
+    font-size: 13px;
+    line-height: 1.45;
+    transition: color 0.2s;
+  }
+
+  .cred-text small {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 11.5px;
+  }
+
+  a.cred:hover .cred-text {
+    color: var(--gold-hi);
+  }
+
+  .cred-big {
+    min-width: 44px;
+    color: var(--gold-hi);
+    font-family: var(--serif);
+    font-size: 30px;
+    line-height: 1;
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      min-height: 520px;
+      align-items: center;
+      padding-bottom: 0;
+    }
+
+    .hero-media {
+      inset: 0;
+      height: auto;
+    }
+
+    .hero-shade {
+      background: linear-gradient(90deg, rgba(10, 10, 10, 0.97) 0%, rgba(10, 10, 10, 0.86) 42%, rgba(10, 10, 10, 0.35) 75%, rgba(10, 10, 10, 0.55) 100%);
+    }
+
+    .hero-shade::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 120px;
+      background: linear-gradient(transparent, var(--ink));
+    }
+
+    .hero-title {
+      max-width: 620px;
+      margin: 18px 0 22px;
+      font-size: 60px;
+    }
+
+    .cred {
+      gap: 16px;
+      padding: 26px 28px;
+    }
+
+    .cred + .cred {
+      border-top: 0;
+      border-left: 1px solid var(--line);
+    }
+
+    .cred-big {
+      min-width: 54px;
+      font-size: 36px;
+    }
+  }
+}
+
 /* ============ LEGACY: used by components not yet restyled. Removed in Task 11. ============ */
 .inline-anchor-link {
   color: #fff4d6;
