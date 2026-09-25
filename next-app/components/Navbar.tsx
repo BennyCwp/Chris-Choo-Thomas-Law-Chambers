@@ -103,7 +103,7 @@ export default function Navbar() {
               </Link>
             );
           })}
-          <Link href="/contact" onClick={close} className="btn btn-primary mt-7 w-full">
+          <Link href="/contact" onClick={close} aria-current={contactActive ? "page" : undefined} className="btn btn-primary mt-7 w-full">
             Contact Us
           </Link>
           <div className="mt-auto pt-10 text-[13px] leading-[1.9] text-muted">
