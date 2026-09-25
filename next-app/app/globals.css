@@ -16,13 +16,6 @@
   --faint: #7d766a;
   --serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
-
-  /* LEGACY: used by components not yet restyled. Removed in Task 11. */
-  --background: #000000;
-  --foreground: #f5e3b2;
-  --surface: #111111;
-  --gold-light: #f8c961;
-  --gold-dark: #a67f3d;
 }
 
 @theme inline {
@@ -41,15 +34,6 @@
   --font-sans: var(--font-inter);
   --font-display: var(--font-cormorant);
   --font-zh: var(--font-noto-serif-sc);
-
-  /* LEGACY: removed in Task 11 */
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-surface: var(--surface);
-  --color-gold-light: var(--gold-light);
-  --color-gold-dark: var(--gold-dark);
-  --font-brand: "Book Antiqua", "Palatino Linotype", "Palatino", Georgia, serif;
-  --font-brand-zh: "Kaiti", "STKaiti", "KaiTi", serif;
 }
 
 /* ============ Base ============ */
@@ -903,60 +887,10 @@
   }
 }
 
-/* ============ LEGACY: used by components not yet restyled. Removed in Task 11. ============ */
-.inline-anchor-link {
-  color: #fff4d6;
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: var(--gold-light);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-}
-
-.gold-gradient {
-  background: linear-gradient(180deg, rgb(190, 161, 81) 0%, rgb(248, 201, 97) 25%, rgb(166, 131, 65) 50%, rgb(248, 201, 97) 75%, rgb(248, 201, 97) 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-}
-
-.reveal-base {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 650ms ease, transform 650ms ease;
-}
-
-.reveal-base.revealed {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.header-wording-strong {
-  font-weight: 900 !important;
-}
-
-.nav-link-strong {
-  font-weight: 900 !important;
-  letter-spacing: 0.02em !important;
-}
-
-.formal-heading {
-  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-}
-
-.service-card-frame {
-  position: relative;
-  background: transparent;
-}
-
 /* ============ Reduced motion: show everything immediately, no transitions. ============ */
 @media (prefers-reduced-motion: reduce) {
   .reveal-fade,
-  .reveal-draw .draw-text,
-  .reveal-base {
+  .reveal-draw .draw-text {
     opacity: 1 !important;
     transform: none !important;
   }
