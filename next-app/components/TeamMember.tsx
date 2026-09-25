@@ -1,30 +1,36 @@
 import Image from "next/image";
-import GoldText from "./GoldText";
+import RevealSection from "./RevealSection";
+import type { TeamMember as Member } from "@/lib/team";
 
 type TeamMemberProps = {
-  name: string;
-  role?: string;
-  image: string;
-  bio: string[];
+  member: Member;
 };
 
-export default function TeamMember({ name, role, image, bio }: TeamMemberProps) {
+export default function TeamMember({ member }: TeamMemberProps) {
   return (
-    <article className="grid gap-6 rounded-lg border border-gold/30 bg-surface p-5 md:grid-cols-[240px_1fr]">
-      <div className="relative mx-auto h-72 w-56 overflow-hidden rounded border border-gold/30">
-        <Image src={image} alt={name} fill className="object-cover" />
+    <RevealSection
+      as="article"
+      className="grid items-start gap-8 border-b border-line py-8 md:grid-cols-[260px_1fr] md:gap-14 md:py-10 lg:grid-cols-[300px_1fr]"
+    >
+      <div className="gold-frame mr-3">
+        <Image
+          src={member.image}
+          alt={member.name}
+          width={member.width}
+          height={member.height}
+          sizes="(min-width: 1024px) 300px, (min-width: 768px) 260px, 100vw"
+          className="aspect-[4/5] w-full object-cover object-top"
+        />
       </div>
       <div>
-        <GoldText as="h3" variant="formal" className="text-2xl">
-          {name}
-        </GoldText>
-        {role ? <p className="mt-1 text-sm uppercase tracking-wide text-gold-light/90">{role}</p> : null}
-        <div className="mt-4 space-y-3 text-sm leading-relaxed text-gold-light">
-          {bio.map((paragraph) => (
+        <h2 className="font-display text-[30px] leading-[1.12] font-medium text-heading md:text-[34px]">{member.name}</h2>
+        <p className="mt-2 mb-5 text-[11.5px] tracking-[0.22em] text-gold uppercase">{member.role}</p>
+        <div className="space-y-3.5 text-body">
+          {member.bio.map((paragraph) => (
             <p key={paragraph.slice(0, 24)}>{paragraph}</p>
           ))}
         </div>
       </div>
-    </article>
+    </RevealSection>
   );
 }
