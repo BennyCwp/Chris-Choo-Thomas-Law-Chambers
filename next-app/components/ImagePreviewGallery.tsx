@@ -32,24 +32,16 @@ function fitPreviewSize(naturalW: number, naturalH: number, maxW: number, maxH: 
 type ImagePreviewGalleryProps = {
   items: GalleryItem[];
   className?: string;
-  imageClassName?: string;
 };
 
 export default function ImagePreviewGallery({
   items,
-  className = "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4",
-  imageClassName = "h-52",
+  className = "grid grid-cols-2 gap-3.5 md:gap-[22px] lg:grid-cols-4",
 }: ImagePreviewGalleryProps) {
-  const [mounted, setMounted] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [previewBounds, setPreviewBounds] = useState(getPreviewBounds);
-  const [naturalSize, setNaturalSize] = useState<{ w: number; h: number } | null>(null);
-
-  useEffect(() => setMounted(true), []);
-
-  useEffect(() => {
-    setNaturalSize(null);
-  }, [selectedIndex]);
+  // Natural size of the loaded preview, tagged with the index it belongs to.
+  const [natural, setNatural] = useState<{ index: number; w: number; h: number } | null>(null);
 
   useEffect(() => {
     if (selectedIndex === null) return;
@@ -63,6 +55,7 @@ export default function ImagePreviewGallery({
   const selected = selectedIndex !== null ? items[selectedIndex] : null;
   const hasPrev = selectedIndex !== null && selectedIndex > 0;
   const hasNext = selectedIndex !== null && selectedIndex < items.length - 1;
+  const naturalSize = natural && natural.index === selectedIndex ? natural : null;
   const previewSize = naturalSize
     ? fitPreviewSize(naturalSize.w, naturalSize.h, previewBounds.maxW, previewBounds.maxH)
     : { width: previewBounds.maxW, height: previewBounds.maxH };
@@ -74,9 +67,7 @@ export default function ImagePreviewGallery({
   }, []);
 
   const showNext = useCallback(() => {
-    setSelectedIndex((index) =>
-      index !== null && index < items.length - 1 ? index + 1 : index,
-    );
+    setSelectedIndex((index) => (index !== null && index < items.length - 1 ? index + 1 : index));
   }, [items.length]);
 
   useEffect(() => {
@@ -97,35 +88,37 @@ export default function ImagePreviewGallery({
     };
   }, [selectedIndex, close, showPrev, showNext]);
 
+  const navButton =
+    "absolute top-1/2 z-20 -translate-y-1/2 border border-line bg-ink/60 px-3 py-2 text-ivory transition-colors hover:border-gold hover:text-gold-hi";
+
   return (
     <>
       <div className={className}>
         {items.map((item, index) => (
-          <article
-            key={item.image}
-            className="overflow-hidden rounded-lg border border-gold/30 bg-surface"
-          >
+          <figure key={item.image}>
             <button
               type="button"
               onClick={() => setSelectedIndex(index)}
-              className={`group relative block w-full cursor-pointer ${imageClassName}`}
+              className="gallery-thumb group"
               aria-label={`Preview ${item.caption}`}
             >
               <Image
                 src={item.image}
                 alt={item.caption}
                 fill
-                className="object-cover transition duration-300 group-hover:scale-105"
-                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                sizes="(min-width: 1024px) 25vw, 50vw"
               />
+              <span aria-hidden="true" className="gallery-view">
+                View
+              </span>
             </button>
-            <p className="p-3 text-sm text-gold-light">{item.caption}</p>
-          </article>
+            <figcaption className="mt-3 text-[12.5px] leading-[1.5] text-muted md:text-[13.5px]">{item.caption}</figcaption>
+          </figure>
         ))}
       </div>
 
-      {mounted &&
-        selected &&
+      {selected &&
         selectedIndex !== null &&
         createPortal(
           <div
@@ -134,39 +127,24 @@ export default function ImagePreviewGallery({
             aria-modal="true"
             aria-label="Image preview"
           >
-            <button
-              type="button"
-              onClick={close}
-              className="absolute inset-0 bg-black/90"
-              aria-label="Close preview"
-            />
+            <button type="button" onClick={close} className="absolute inset-0 bg-black/90" aria-label="Close preview" />
 
             <button
               type="button"
               onClick={close}
-              className="absolute top-4 right-4 z-20 rounded border border-gold/40 px-3 py-1 text-sm text-gold-light hover:border-gold hover:text-gold"
+              className="absolute top-4 right-4 z-20 border border-line px-3 py-1 text-sm text-ivory transition-colors hover:border-gold hover:text-gold-hi"
             >
               Close
             </button>
 
             {hasPrev && (
-              <button
-                type="button"
-                onClick={showPrev}
-                className="absolute top-1/2 left-2 z-20 -translate-y-1/2 rounded border border-gold/40 px-3 py-2 text-gold-light hover:border-gold hover:text-gold sm:left-4"
-                aria-label="Previous image"
-              >
+              <button type="button" onClick={showPrev} className={`${navButton} left-2 sm:left-4`} aria-label="Previous image">
                 ‹
               </button>
             )}
 
             {hasNext && (
-              <button
-                type="button"
-                onClick={showNext}
-                className="absolute top-1/2 right-2 z-20 -translate-y-1/2 rounded border border-gold/40 px-3 py-2 text-gold-light hover:border-gold hover:text-gold sm:right-4"
-                aria-label="Next image"
-              >
+              <button type="button" onClick={showNext} className={`${navButton} right-2 sm:right-4`} aria-label="Next image">
                 ›
               </button>
             )}
@@ -174,7 +152,7 @@ export default function ImagePreviewGallery({
             <div className="pointer-events-none relative z-10 flex flex-col items-center px-12 sm:px-16">
               <figure className="pointer-events-auto flex flex-col items-center">
                 <div
-                  className="relative overflow-hidden rounded-2xl border border-gold"
+                  className="relative overflow-hidden border border-gold"
                   style={{ width: previewSize.width, height: previewSize.height }}
                 >
                   <Image
@@ -186,11 +164,11 @@ export default function ImagePreviewGallery({
                     priority
                     onLoad={(event) => {
                       const img = event.currentTarget;
-                      setNaturalSize({ w: img.naturalWidth, h: img.naturalHeight });
+                      setNatural({ index: selectedIndex, w: img.naturalWidth, h: img.naturalHeight });
                     }}
                   />
                 </div>
-                <figcaption className="mt-4 max-w-full text-center text-sm text-gold-light md:text-base">
+                <figcaption className="mt-4 max-w-full text-center text-sm text-muted md:text-base">
                   {selected.caption}
                 </figcaption>
               </figure>

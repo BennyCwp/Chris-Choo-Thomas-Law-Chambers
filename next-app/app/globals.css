@@ -688,6 +688,44 @@
   }
 }
 
+/* ============ Photo gallery (Task 7) ============ */
+@layer components {
+  .gallery-thumb {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    cursor: pointer;
+    transition: border-color 0.3s;
+  }
+
+  .gallery-thumb:hover,
+  .gallery-thumb:focus-visible {
+    border-color: var(--gold);
+  }
+
+  .gallery-view {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 5px 9px;
+    background: rgba(10, 10, 10, 0.8);
+    color: var(--gold-hi);
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .gallery-thumb:hover .gallery-view,
+  .gallery-thumb:focus-visible .gallery-view {
+    opacity: 1;
+  }
+}
+
 /* ============ LEGACY: used by components not yet restyled. Removed in Task 11. ============ */
 .inline-anchor-link {
   color: #fff4d6;
