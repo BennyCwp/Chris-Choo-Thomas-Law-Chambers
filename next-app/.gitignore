@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# verification screenshots
+/screenshots
+
+# netlify cli local project link
+.netlify

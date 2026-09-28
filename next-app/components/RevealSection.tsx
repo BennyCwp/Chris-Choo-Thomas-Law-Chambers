@@ -1,21 +1,34 @@
 "use client";
 
-import { ReactNode, useEffect, useRef } from "react";
+import { type CSSProperties, type ElementType, type ReactNode, useEffect, useRef } from "react";
 
 type RevealSectionProps = {
   children: ReactNode;
   className?: string;
+  /** "fade": the block fades up. "draw": .line-icon strokes draw, .draw-text fades up, .draw-rule extends. */
+  variant?: "fade" | "draw";
+  as?: "div" | "section" | "article" | "li";
+  style?: CSSProperties;
 };
 
-export default function RevealSection({ children, className = "" }: RevealSectionProps) {
-  const ref = useRef<HTMLDivElement>(null);
+/** Adds "is-in" once, the first time the element scrolls into view. The CSS in globals.css does the rest. */
+export default function RevealSection({
+  children,
+  className = "",
+  variant = "fade",
+  as = "div",
+  style,
+}: RevealSectionProps) {
+  // Asserted (not annotated) so TypeScript doesn't narrow to the literal union and demand one ref type per tag.
+  const Tag = as as ElementType;
+  const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
 
     if (!("IntersectionObserver" in window)) {
-      element.classList.add("revealed");
+      element.classList.add("is-in");
       return;
     }
 
@@ -23,12 +36,12 @@ export default function RevealSection({ children, className = "" }: RevealSectio
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("revealed");
-            observer.unobserve(entry.target);
+            entry.target.classList.add("is-in");
+            observer.disconnect();
           }
         });
       },
-      { threshold: 0.15 },
+      { rootMargin: "0px 0px -12% 0px" },
     );
 
     observer.observe(element);
@@ -36,8 +49,8 @@ export default function RevealSection({ children, className = "" }: RevealSectio
   }, []);
 
   return (
-    <div ref={ref} className={`reveal-base ${className}`.trim()}>
+    <Tag ref={ref} style={style} className={`reveal-${variant} ${className}`.trim()}>
       {children}
-    </div>
+    </Tag>
   );
 }

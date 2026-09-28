@@ -7,7 +7,13 @@
     "build": "next build",
     "start": "next start",
     "local": "npm run build && npm run start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --test tests/",
+    "trim-logos": "node scripts/trim-logos.mjs",
+    "serve:out": "node scripts/serve-out.mjs",
+    "screenshots": "node --experimental-websocket scripts/screenshots.mjs",
+    "check:interactions": "node --experimental-websocket scripts/check-interactions.mjs",
+    "compare:live": "node scripts/compare-live.mjs"
   },
   "dependencies": {
     "next": "16.2.6",
