@@ -32,7 +32,7 @@ export const TEAM: TeamMember[] = [
     ],
   },
   {
-    name: "Ashley",
+    name: "Ashley Ang",
     role: "Legal Associate",
     image: "/img/Ashley.jpeg",
     width: 720,
@@ -44,7 +44,7 @@ export const TEAM: TeamMember[] = [
     ],
   },
   {
-    name: "Cecelia",
+    name: "Cecelia Tan",
     role: "Legal Associate",
     image: "/img/Cecelia.jpeg",
     width: 678,

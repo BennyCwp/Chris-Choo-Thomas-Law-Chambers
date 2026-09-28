@@ -14,11 +14,11 @@ test("all five members with roles and full bios", () => {
     "Senior Associate",
     "Multimedia University (MMU)",
     "aiming to ensure a seamless transaction for her client.",
-    "Ashley",
+    "Ashley Ang",
     "Legal Associate",
     "a complex litigation matter involving 266 plaintiffs",
     "reflects her strong potential as a rising legal professional.",
-    "Cecelia",
+    "Cecelia Tan",
     "including proceedings involving matters before the Court of Appeal.",
     "mark her out as a promising and rising legal professional.",
     "Priscilla Tin",
@@ -31,7 +31,7 @@ test("all five members with roles and full bios", () => {
 
 test("members appear in seniority order, admin last", () => {
   const t = text(page("/our-team"));
-  const order = ["Choo Wai Hou, Chris", "Teo Ying Rou", "Ashley", "Cecelia", "Priscilla Tin"].map((name) => t.indexOf(name));
+  const order = ["Choo Wai Hou, Chris", "Teo Ying Rou", "Ashley Ang", "Cecelia Tan", "Priscilla Tin"].map((name) => t.indexOf(name));
   assert.deepEqual([...order].sort((a, b) => a - b), order);
 });
 

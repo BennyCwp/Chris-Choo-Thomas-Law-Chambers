@@ -49,7 +49,7 @@ test("practice areas: eight linked cards with icons and summaries", () => {
 test("team teaser", () => {
   for (const phrase of ["Choo Wai Hou, Chris", "Founder and Managing Partner",
     "An enduring passion for courtroom advocacy. Focused on criminal and civil litigation, alongside legal consultancy for numerous local and international corporations.",
-    "Teo Ying Rou", "Ashley", "Cecelia", "Priscilla Tin"]) {
+    "Teo Ying Rou", "Ashley Ang", "Cecelia Tan", "Priscilla Tin"]) {
     assert.ok(t().includes(phrase), phrase);
   }
   assert.match(html(), /<a\b[^>]*href="\/our-team\/?"[^>]*>Meet the team<\/a>/);
