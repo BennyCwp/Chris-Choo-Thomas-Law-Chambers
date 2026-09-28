@@ -5,6 +5,7 @@
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 
 const BASE = process.argv[2] || "http://localhost:4173";
@@ -21,7 +22,7 @@ if (typeof WebSocket === "undefined") {
 mkdirSync(OUT, { recursive: true });
 const chrome = spawn(
   CHROME,
-  ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--remote-debugging-port=9340", `--user-data-dir=${join(OUT, ".chrome-profile")}`, "about:blank"],
+  ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--remote-debugging-port=9340", `--user-data-dir=${join(tmpdir(), "cctlc-screenshots-profile")}`, "about:blank"],
   { stdio: "ignore" },
 );
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));

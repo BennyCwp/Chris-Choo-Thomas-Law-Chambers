@@ -357,6 +357,19 @@
     letter-spacing: 0.14em;
   }
 
+  /* Phone/tablet header: the Chinese name sits on its own line, larger and in gold. */
+  @media (max-width: 1023px) {
+    .brand-header .brand-sub {
+      margin-top: 5px;
+    }
+
+    .brand-header .brand-zh {
+      color: var(--gold);
+      font-size: 12.5px;
+      letter-spacing: 0.18em;
+    }
+  }
+
   .nav-link {
     padding-bottom: 3px;
     color: var(--ivory);
@@ -725,6 +738,11 @@
     border-top: 1px solid var(--line);
   }
 
+  .contact-row > div {
+    min-width: 0;
+    flex: 1;
+  }
+
   .contact-row:first-child {
     padding-top: 0;
     border-top: 0;
@@ -756,9 +774,68 @@
     background: rgba(212, 175, 95, 0.08);
   }
 
+  /* "Where to find us": details beside a Google map (stacked on phones). */
+  .visit-card {
+    display: grid;
+    gap: 24px;
+  }
+
+  /* Phones: day above time. From md: day and time side by side. */
+  .office-hours div + div {
+    margin-top: 8px;
+  }
+
+  .office-hours dt {
+    color: var(--ivory);
+  }
+
+  .office-hours dd {
+    color: var(--body);
+  }
+
+  .map-frame {
+    min-height: 300px;
+    overflow: hidden;
+    border: 1px solid rgba(212, 175, 95, 0.45);
+    background: var(--charcoal-2);
+  }
+
+  .map-frame iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    border: 0;
+  }
+
   @media (min-width: 768px) {
     .contact-card {
       padding: 34px;
+    }
+
+    .office-hours div {
+      display: flex;
+      column-gap: 14px;
+    }
+
+    .office-hours div + div {
+      margin-top: 0;
+    }
+
+    .office-hours dt {
+      min-width: 150px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .visit-card {
+      grid-template-columns: 1fr 1.15fr;
+      gap: 40px;
+    }
+
+    .map-frame,
+    .map-frame iframe {
+      min-height: 380px;
     }
   }
 }

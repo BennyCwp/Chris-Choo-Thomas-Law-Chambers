@@ -18,6 +18,14 @@ test("every page shows the English and Chinese firm name in the header", () => {
   }
 });
 
+test("phone header: larger name, Chinese on its own line, designation hidden below lg", () => {
+  const html = header("/");
+  assert.match(html, /class="block brand-header"/, "header brand variant marker");
+  assert.match(html, /text-\[19\.5px\]/, "English name is 19.5px on phones");
+  assert.match(html, /<span class="max-lg:hidden">Advocates &amp; Solicitors<\/span>/, "designation hidden on phones only");
+  assert.match(html, /class="[^"]*h-\[76px\][^"]*lg:h-\[74px\]/, "phone header is 76px tall");
+});
+
 test("desktop nav has the approved labels", () => {
   const html = header("/");
   for (const label of ["Our Services", "Our Team", "Our Panelship", "News &amp; Events", "Contact Us"]) {

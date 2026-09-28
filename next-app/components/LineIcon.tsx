@@ -12,7 +12,9 @@ export type IconName =
   | "phone"
   | "mail"
   | "pin"
-  | "briefcase";
+  | "briefcase"
+  | "clock"
+  | "navigate";
 
 // Every shape has pathLength={1} so the CSS can "draw" it (stroke-dashoffset 1 → 0).
 const SHAPES: Record<IconName, ReactNode> = {
@@ -85,6 +87,13 @@ const SHAPES: Record<IconName, ReactNode> = {
       <path pathLength={1} d="M9 7V4h6v3M3 12h18" />
     </>
   ),
+  clock: (
+    <>
+      <circle pathLength={1} cx="12" cy="12" r="9" />
+      <path pathLength={1} d="M12 7v5l3 2" />
+    </>
+  ),
+  navigate: <path pathLength={1} d="M3 11l18-8-8 18-2-8z" />,
 };
 
 type LineIconProps = {

@@ -40,7 +40,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-ink">
-      <div className="wrap flex h-16 items-center justify-between gap-6 lg:h-[74px]">
+      <div className="wrap flex h-[76px] items-center justify-between gap-6 lg:h-[74px]">
         <Link href="/" className="shrink-0" onClick={close}>
           <Brand variant="header" />
         </Link>
@@ -86,7 +86,7 @@ export default function Navbar() {
         <nav
           id="mobile-menu"
           aria-label="Mobile"
-          className="fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col overflow-y-auto bg-ink px-[22px] pt-2.5 pb-8 lg:hidden"
+          className="fixed inset-x-0 top-[76px] bottom-0 z-40 flex flex-col overflow-y-auto bg-ink px-[22px] pt-2.5 pb-8 lg:hidden"
         >
           {MENU_LINKS.map((link) => {
             const active = isActivePath(pathname, link.href);

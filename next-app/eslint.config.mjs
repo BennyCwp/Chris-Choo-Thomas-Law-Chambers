@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Netlify CLI working folder (generated; not project source)
+    ".netlify/**",
+    // Local verification output (gitignored)
+    "screenshots/**",
   ]),
 ]);
 

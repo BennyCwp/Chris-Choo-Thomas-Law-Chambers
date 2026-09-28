@@ -308,3 +308,13 @@ This follows the existing structure and keeps changes focused. `next-app/AGENTS.
 - **Poster email:** the Hiring poster says **chrisccctlc@gmail.com**, while the site uses **cctlclaw@gmail.com**. The firm should confirm which is correct. The poster is an image, so it's outside this phase.
 - **Publicity rules:** the firm should check the Malaysian Bar's publicity rules against the credentials strip, client logos and "double its value" claim before launch.
 - **Chinese name size on phones** (about 9.5px): accepted as it is. It can move onto its own line if the owner finds it too small on a real phone.
+
+## 13. Revisions after preview (2026-09-28, approved by owner)
+
+- **Phone/tablet header (below 1024px):** the English name is 19.5px on two lines, and 朱与林律师事务所 has its own line at 12.5px in gold. "Advocates & Solicitors" is hidden in that header only; it still shows on desktop, in the footer and in the home hero. Header height is 76px.
+- **Contact, "Where to find us" section:** a full-width card below the three small cards.
+  - Address (links to Google Maps).
+  - Office hours from the firm's Google listing: Mon–Fri 9:00am–6:00pm; Sat & Sun closed.
+  - Google Maps and Waze buttons. Waze deep link to the listing's pin, 3.0893013, 101.7428693.
+  - The Google map from the listing's "Share → Embed a map", which needs no API key. It is lazy-loaded and sits in a gold frame.
+  - The address row moved out of the "Contact information" card into this section. No fax: the listing has none.
