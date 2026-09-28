@@ -32,6 +32,30 @@ export const TEAM: TeamMember[] = [
     ],
   },
   {
+    name: "Ashley",
+    role: "Legal Associate",
+    image: "/img/Ashley.jpeg",
+    width: 720,
+    height: 1080,
+    bio: [
+      "Ashley is a passionate and dedicated young lawyer who is deeply committed to her clients and consistently strives to achieve the best possible outcomes for them. She approaches each matter with diligence, professionalism, and a strong sense of responsibility.",
+      "Among her notable portfolios, Ashley played a significant role in a complex litigation matter involving 266 plaintiffs, where she was heavily involved in managing and coordinating the case with confidence and efficiency. She has also gained substantial experience in debt recovery proceedings, execution proceedings, family law matters, and highly contentious litigation.",
+      "Her ability to handle complex and demanding matters, coupled with her dedication to her clients, reflects her strong potential as a rising legal professional.",
+    ],
+  },
+  {
+    name: "Cecelia",
+    role: "Legal Associate",
+    image: "/img/Cecelia.jpeg",
+    width: 678,
+    height: 1015,
+    bio: [
+      "Cecelia is a passionate and fearless young lawyer who is constantly striving to sharpen her skills as an advocate and solicitor. She approaches each matter with determination, confidence, and a strong commitment to achieving the best possible outcome for her clients.",
+      "Cecelia has played a significant role in several highly contentious interlocutory applications, achieving a strong success rate across these matters, including proceedings involving matters before the Court of Appeal. Among her notable achievements, she was recognised for successfully opposing a stay of execution application brought by a developer against 266 plaintiffs whom she represented.",
+      "Her strong passion for the legal profession, coupled with her eagerness to learn and willingness to take on challenging matters, has enabled her to develop rapidly as a young advocate. Her determination, resilience, and commitment to excellence mark her out as a promising and rising legal professional.",
+    ],
+  },
+  {
     name: "Priscilla Tin",
     role: "Administrative Manager",
     image: "/img/Admin.jpeg",

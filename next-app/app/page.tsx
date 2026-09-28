@@ -182,7 +182,7 @@ export default function Home() {
           <h2 className="section-title">{founder.name}</h2>
           <p className="mt-1.5 mb-5 text-[11.5px] tracking-[0.22em] text-gold uppercase">{founder.role}</p>
           <p className="text-body">{FOUNDER_TEASER}</p>
-          <ul className="mt-6 grid gap-3 sm:flex sm:gap-[18px]">
+          <ul className="mt-6 grid max-w-[520px] gap-3 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-4">
             {colleagues.map((member) => (
               <li key={member.name} className="flex items-center gap-3 text-[13px] text-ivory">
                 <Image
