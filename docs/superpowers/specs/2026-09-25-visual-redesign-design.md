@@ -315,6 +315,6 @@ This follows the existing structure and keeps changes focused. `next-app/AGENTS.
 - **Contact, "Where to find us" section:** a full-width card below the three small cards.
   - Address (links to Google Maps).
   - Office hours from the firm's Google listing: Mon–Fri 9:00am–6:00pm; Sat & Sun closed.
-  - Google Maps and Waze buttons. Waze deep link to the listing's pin, 3.0893013, 101.7428693.
+  - Google Maps and Waze buttons. Waze deep link that searches for the firm name at the listing pin (`q=…&ll=3.0893013,101.7428693`), so the Waze app shows the firm as the destination.
   - The Google map from the listing's "Share → Embed a map", which needs no API key. It is lazy-loaded and sits in a gold frame.
   - The address row moved out of the "Contact information" card into this section. No fax: the listing has none.

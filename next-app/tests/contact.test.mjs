@@ -24,7 +24,8 @@ test("where to find us: address, office hours, navigation buttons and map", () =
   }
   const m = main();
   assert.match(m, /<a\b[^>]*href="https:\/\/www\.google\.com\/maps\/place\/Chris\+Choo[^"]*"[^>]*target="_blank"/);
-  assert.match(m, /<a\b[^>]*href="https:\/\/www\.waze\.com\/ul\?ll=3\.0893013%2C101\.7428693&amp;navigate=yes&amp;zoom=17"[^>]*target="_blank"/);
+  // Waze: search by firm name, anchored at the office pin, so the app shows the firm as destination.
+  assert.match(m, /<a\b[^>]*href="https:\/\/www\.waze\.com\/ul\?q=Chris%20Choo%20%26%20Thomas%20Law%20Chambers&amp;ll=3\.0893013%2C101\.7428693&amp;navigate=yes"[^>]*target="_blank"/);
   assert.match(m, /<iframe\b[^>]*src="https:\/\/www\.google\.com\/maps\/embed\?pb=[^"]+"/);
   assert.match(m, /<iframe\b[^>]*title="Map: Chris Choo &amp; Thomas Law Chambers"/);
   assert.match(m, /<iframe\b[^>]*loading="lazy"/);
