@@ -62,33 +62,39 @@ export default function Home() {
       <section aria-label="Recognition" className="border-y border-line bg-charcoal">
         <div className="wrap grid md:grid-cols-3">
           <a href={TRUSTED_MALAYSIA_URL} target="_blank" rel="noopener noreferrer" className="cred">
-            <Image
-              src="/img/trusted_malaysia.jpeg"
-              alt="Trusted Malaysia"
-              width={600}
-              height={339}
-              sizes="54px"
-              className="h-[30px] w-auto rounded-sm bg-white"
-            />
+            <span className="cred-mark">
+              <Image
+                src="/img/trusted_malaysia.jpeg"
+                alt="Trusted Malaysia"
+                width={600}
+                height={339}
+                sizes="54px"
+                className="h-[30px] w-auto rounded-sm bg-white"
+              />
+            </span>
             <span className="cred-text">
               Top 9 Litigation Firms in Malaysia<small>Trusted Malaysia, 2025</small>
             </span>
           </a>
           <div className="cred">
-            <Image
-              src="/img/cimb.jpg"
-              alt="CIMB Bank"
-              width={2048}
-              height={2048}
-              sizes="30px"
-              className="h-[30px] w-auto rounded-sm bg-white p-0.5"
-            />
+            <span className="cred-mark">
+              <Image
+                src="/img/cimb.jpg"
+                alt="CIMB Bank"
+                width={2048}
+                height={2048}
+                sizes="30px"
+                className="h-[30px] w-auto rounded-sm bg-white p-0.5"
+              />
+            </span>
             <span className="cred-text">
               Approved mortgage panel<small>CIMB Bank &amp; CIMB Islamic</small>
             </span>
           </div>
           <div className="cred">
-            <span className="cred-big">20+</span>
+            <span className="cred-mark">
+              <span className="cred-big">20+</span>
+            </span>
             <span className="cred-text">
               Companies advised<small>Local &amp; international</small>
             </span>

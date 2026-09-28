@@ -907,8 +907,16 @@
     color: var(--gold-hi);
   }
 
+  /* Same-width slot for each row's logo or number, so the text beside them lines up. */
+  .cred-mark {
+    display: flex;
+    width: 56px;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+  }
+
   .cred-big {
-    min-width: 44px;
     color: var(--gold-hi);
     font-family: var(--serif);
     font-size: 30px;
@@ -958,7 +966,6 @@
     }
 
     .cred-big {
-      min-width: 54px;
       font-size: 36px;
     }
   }

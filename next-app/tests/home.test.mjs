@@ -18,6 +18,8 @@ test("credentials strip", () => {
     assert.ok(t().includes(phrase), phrase);
   }
   assert.ok(html().includes("trustedmalaysia.com/top-litigation-law-firms-malaysia/#chris-choo-amp-thomas-law-chambers"));
+  // Each row's logo/number sits in the same fixed-width slot so the three text blocks line up.
+  assert.equal(count(html(), 'class="cred-mark"'), 3);
 });
 
 test("about: heading, full paragraphs and pull quote", () => {
